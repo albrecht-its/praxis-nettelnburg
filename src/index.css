@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+
+/* Farben aus dem Logo (Sonnenblume): Olivbraun (Mitte) + Sonnengelb (Blätter). */
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-card: hsl(var(--card));
+  --color-card-border: hsl(var(--card-border));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+}
+
+:root {
+  --background: 46 45% 96%;
+  --foreground: 50 30% 12%;
+  --border: 48 22% 82%;
+  --card: 48 60% 99%;
+  --card-border: 48 22% 84%;
+  --primary: 54 46% 22%;
+  --primary-foreground: 48 60% 97%;
+  --secondary: 47 55% 89%;
+  --secondary-foreground: 50 30% 14%;
+  --muted: 46 32% 91%;
+  --muted-foreground: 48 14% 30%;
+  --accent: 52 96% 54%;
+  --accent-foreground: 50 30% 12%;
+  --input: 48 18% 62%;
+  --ring: 210 70% 32%;
+
+  /* Systemschriften: keine Schriftdateien, keine externen Requests. */
+  --app-font-sans: system-ui, -apple-system, 'Segoe UI', 'Noto Sans', Ubuntu, Cantarell, sans-serif;
+  --app-font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+}
+
+@layer base {
+  * { border-color: hsl(var(--border)); }
+  /* 112,5 % = 18 px Grundschrift (Zielgruppe: viele ältere Patientinnen und Patienten). */
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; font-size: 112.5%; }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+  p, li, td, h1, h2, h3, h4 {
+    hyphens: auto;
+  }
+  h1, h2, h3, .font-serif { font-family: var(--app-font-serif); letter-spacing: -0.01em; }
+  :focus-visible { outline: 3px solid hsl(var(--ring)); outline-offset: 3px; border-radius: 6px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+
+/* Einblenden beim Scrollen nur mit JS (html.js wird inline in index.html gesetzt). */
+.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; } }
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.petal-spin { animation: spin-slow 120s linear infinite; }
+.pulse-dot { animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+
+/* Dialoge */
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes pop-in { from { opacity: 0; scale: .97; } }
+.dialog-overlay[data-state='open'] { animation: fade-in .2s ease-out; }
+.dialog-content[data-state='open'] { animation: pop-in .22s cubic-bezier(.2,.7,.2,1); }

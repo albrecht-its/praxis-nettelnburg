@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.vite/
+tsconfig.tsbuildinfo
+UEBERGABE.md
+assets-src/
