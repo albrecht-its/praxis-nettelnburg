@@ -73,10 +73,17 @@ function Header({ home }: { home: boolean }) {
   );
 }
 
+/** Zeitspannen wie "16:00–18:30 Uhr" nie mitten im Bereich umbrechen. */
+function keepTimesTogether(text: string) {
+  return text.split(/(\d{2}:\d{2}–\d{2}:\d{2}(?: Uhr)?)/).map((part, i) =>
+    i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : part,
+  );
+}
+
 function Footer() {
   return (
-    <footer className="bg-primary pb-28 text-primary-foreground md:pb-0">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
+    <footer className="bg-primary pb-28 text-primary-foreground hyphens-none md:pb-0">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-2 xl:grid-cols-[1.1fr_1fr_1.35fr_0.65fr] lg:px-8">
         <div className="flex items-start gap-4">
           <Logo size={56} />
           <div>
@@ -86,14 +93,14 @@ function Footer() {
         </div>
         <address className="space-y-1 not-italic">
           <p className="mb-2 font-semibold">Kontakt</p>
-          <p>{PRACTICE.street}, {PRACTICE.city}</p>
+          <p>{PRACTICE.street}, <span className="whitespace-nowrap">{PRACTICE.city}</span></p>
           <p>Tel. <a className="underline underline-offset-4" href={PRACTICE.phoneHref}>{PRACTICE.phone}</a></p>
           <p>Fax {PRACTICE.fax}</p>
-          <p><a className="underline underline-offset-4" href={`mailto:${PRACTICE.email}`}>{PRACTICE.email}</a></p>
+          <p><a className="whitespace-nowrap underline underline-offset-4" href={`mailto:${PRACTICE.email}`}>{PRACTICE.email}</a></p>
         </address>
         <div>
           <p className="mb-2 font-semibold">Sprechzeiten</p>
-          <ul className="space-y-1">{HOURS_SHORT.map((h) => <li key={h}>{h}</li>)}</ul>
+          <ul className="space-y-1">{HOURS_SHORT.map((h) => <li key={h}>{keepTimesTogether(h)}</li>)}</ul>
           <p className="mt-2 opacity-90">Bitte nur mit Termin.</p>
         </div>
         <nav aria-label="Rechtliches">
