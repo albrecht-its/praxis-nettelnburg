@@ -53,9 +53,9 @@
     line-height: 1.6;
     overflow-wrap: break-word;
   }
-  p, li, td, h1, h2, h3, h4 {
-    hyphens: auto;
-  }
+  /* Fliesstext darf trennen, Ueberschriften und Zitate nicht (Namen wie "Nettelnburg"). */
+  p, li, td { hyphens: auto; }
+  h1, h2, h3, h4, blockquote p { hyphens: manual; text-wrap: balance; }
   h1, h2, h3, .font-serif { font-family: var(--app-font-serif); letter-spacing: -0.01em; }
   :focus-visible { outline: 3px solid hsl(var(--ring)); outline-offset: 3px; border-radius: 6px; }
   @media (prefers-reduced-motion: reduce) {

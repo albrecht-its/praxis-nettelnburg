@@ -46,12 +46,12 @@ export function Hero() {
       <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 pb-16 pt-8 lg:grid-cols-12 lg:px-8 lg:pb-24 lg:pt-14">
         <div className="lg:col-span-7">
           <div className="rise relative overflow-hidden rounded-[2rem] bg-muted">
-            <Picture photo={HERO} eager sizes="(min-width: 1280px) 46rem, (min-width: 1024px) 58vw, 100vw" className="aspect-[2/1] w-full object-cover" />
+            <Picture photo={HERO} eager sizes="(min-width: 1280px) 46rem, (min-width: 1024px) 58vw, 100vw" className="aspect-[3/2] w-full object-cover sm:aspect-[2/1]" />
           </div>
-          <figure className="rise relative -mt-14 ml-4 mr-4 rounded-3xl bg-primary p-7 text-primary-foreground shadow-xl sm:ml-10 sm:mr-auto sm:max-w-xl md:p-9" style={{ animationDelay: '150ms' }}>
-            <span className="absolute -top-5 left-7 font-serif text-7xl leading-none text-accent" aria-hidden>“</span>
+          <figure className="rise relative -mt-8 ml-4 mr-4 rounded-3xl bg-primary p-6 sm:-mt-14 sm:p-7 text-primary-foreground shadow-xl sm:ml-10 sm:mr-auto sm:max-w-xl md:p-9" style={{ animationDelay: '150ms' }}>
+            <span className="absolute -top-5 left-6 font-serif text-6xl sm:left-7 sm:text-7xl leading-none text-accent" aria-hidden>“</span>
             <blockquote>
-              <p className="font-serif text-2xl leading-snug md:text-[1.75rem]" data-testid="text-quote">{PRACTICE.quote}</p>
+              <p className="font-serif text-xl leading-snug sm:text-2xl xl:text-[1.6rem]" data-testid="text-quote">{PRACTICE.quote}</p>
             </blockquote>
             <figcaption className="mt-4 text-primary-foreground/90">– Unser Leitbild</figcaption>
           </figure>
@@ -59,13 +59,13 @@ export function Hero() {
         <div className="lg:col-span-5 lg:pt-4">
           <div className="rise" style={{ animationDelay: '80ms' }}>
             <Eyebrow>Hamburg-Nettelnburg · Ameisweg 6</Eyebrow>
-            <h1 id="hero-title" className="text-4xl font-semibold leading-[1.1] md:text-[3.25rem]">Hausarztpraxis Nettelnburg</h1>
+            <h1 id="hero-title" className="text-4xl font-semibold leading-[1.1] md:text-5xl xl:text-[3.25rem]">Hausarztpraxis Nettelnburg</h1>
             <p className="mt-5 text-lg text-muted-foreground">Fachärzte für Allgemeinmedizin – Ihre Hausarztpraxis in der Nachbarschaft. Schön, dass Sie da sind.</p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <ReceptionLink className="inline-flex items-center justify-center gap-2.5 rounded-2xl bg-accent px-6 py-4 text-lg font-semibold text-accent-foreground ring-1 ring-primary/20 transition-transform hover:-translate-y-0.5" testId="button-hero-reception">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <ReceptionLink className="inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-2xl bg-accent px-6 py-4 sm:flex-auto text-lg font-semibold text-accent-foreground ring-1 ring-primary/20 transition-transform hover:-translate-y-0.5" testId="button-hero-reception">
                 <MonitorSmartphone className="h-5 w-5" aria-hidden /> Online-Rezeption
               </ReceptionLink>
-              <a href={PRACTICE.phoneHref} className="inline-flex items-center justify-center gap-2.5 rounded-2xl bg-primary px-6 py-4 text-lg font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5" data-testid="link-hero-call">
+              <a href={PRACTICE.phoneHref} className="inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-2xl bg-primary px-6 py-4 text-lg font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 sm:flex-auto" data-testid="link-hero-call">
                 <Phone className="h-5 w-5" aria-hidden /> Anrufen: {PRACTICE.phone}
               </a>
             </div>
